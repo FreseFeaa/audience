@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ball_aftermath_noble",
+    "_note": "ВРЕМЕННЫЙ текст. Последствие бала: игрок принял поддержку графа.",
+    "chain": "ball",
+    "speaker": "Посыльный графа",
+    "portrait": "./img/portraits/noble.svg",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "ball_noble_ally"
+      ]
+    },
+    "text": "Граф напоминает о вашем уговоре, ваша светлость. Его племянник ждёт назначения.",
+    "left": {
+      "label": "Исполнить обещание",
+      "effects": {
+        "influence": "small+",
+        "treasury": "small-"
+      },
+      "relations": {
+        "noble_house": 1
+      }
+    },
+    "right": {
+      "label": "Отложить дело",
+      "effects": {
+        "influence": "big-",
+        "reputation": "small-"
+      },
+      "setFlags": [
+        "ball_noble_betrayed"
+      ],
+      "relations": {
+        "noble_house": -2
+      }
+    }
+  },
+  {
+    "id": "ball_aftermath_guild",
+    "_note": "ВРЕМЕННЫЙ текст. Последствие бала: привилегии купцу.",
+    "chain": "ball",
+    "speaker": "Купеческая делегация",
+    "portrait": "./img/portraits/craftswoman.svg",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "ball_merchant_privileged"
+      ]
+    },
+    "text": "Торговцы столицы возмущены: богатейший купец торгует без пошлин, а они разоряются. Они требуют равных условий.",
+    "left": {
+      "label": "Отменить привилегии",
+      "effects": {
+        "treasury": "big-",
+        "reputation": "small+"
+      },
+      "relations": {
+        "guild": 1
+      }
+    },
+    "right": {
+      "label": "Оставить как есть",
+      "effects": {
+        "treasury": "small+",
+        "reputation": "big-"
+      },
+      "relations": {
+        "guild": -1
+      }
+    }
+  },
+  {
+    "id": "ball_aftermath_feud",
+    "_note": "ВРЕМЕННЫЙ текст. Последствие бала: игрок встал на сторону одного рода.",
+    "chain": "ball",
+    "speaker": "Представитель младшего рода",
+    "portrait": "./img/portraits/officer.svg",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "ball_families_feud"
+      ]
+    },
+    "text": "Ваше решение на балу оскорбило наш род, ваша светлость. Мы требуем пересмотреть тяжбу, иначе вражда перейдёт на улицы.",
+    "left": {
+      "label": "Назначить новое слушание",
+      "effects": {
+        "time": "big-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Оставить решение в силе",
+      "effects": {
+        "influence": "small+",
+        "reputation": "big-"
+      }
+    }
+  }
+]

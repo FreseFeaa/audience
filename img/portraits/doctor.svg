@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><radialGradient id="g"><stop stop-color="#d6c6a3"/><stop offset="1" stop-color="#687b83"/></radialGradient></defs>
+<rect width="200" height="200" fill="url(#g)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#796744" stroke-width="3"/>
+<circle cx="100" cy="100" r="75" fill="none" stroke="#e1d0a8" stroke-opacity=".65" stroke-width="1.5"/>
+<path d="M22 100 Q50 30 100 22 Q150 30 178 100 Q150 170 100 178 Q50 170 22 100Z" fill="none" stroke="#e1d0a8" stroke-opacity=".35"/>
+<text x="100" y="126" text-anchor="middle" font-family="Georgia,serif" font-size="92" fill="#f0e4c8">Л</text>
+</svg>

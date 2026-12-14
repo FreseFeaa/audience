@@ -1,0 +1,12 @@
+{
+  "deck": "./data/cards.json",
+  "chains": [
+    "./data/chains/manufactory.json",
+    "./data/chains/peasants.json",
+    "./data/chains/ball.json"
+  ],
+  "events": [
+    "./data/events/ball.json"
+  ],
+  "intro": "./data/intro.json"
+}

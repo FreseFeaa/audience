@@ -1,0 +1,355 @@
+[
+  {
+    "id": "widow_001",
+    "speaker": "Вдова с больным сыном",
+    "portrait": "./img/portraits/widow.svg",
+    "text": "Ваша светлость, сын мой совсем ослеп. В больницу не берут — мест нет. Умоляю, помогите найти лекаря.",
+    "left": {
+      "label": "Дать денег на лечение",
+      "effects": {
+        "treasury": "big-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Устроить через знакомых",
+      "effects": {
+        "influence": "small-",
+        "time": "small-",
+        "reputation": "big+"
+      }
+    }
+  },
+  {
+    "id": "merchant_002",
+    "speaker": "Купец из предместья",
+    "portrait": "./img/portraits/merchant.svg",
+    "text": "Мои товары задержали на заставе. Чиновник требует плату, которой нет в законе. Прошу вашего вмешательства.",
+    "left": {
+      "label": "Потребовать разбирательства",
+      "effects": {
+        "influence": "small-",
+        "time": "small-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Разрешить вопрос за плату",
+      "effects": {
+        "treasury": "small+",
+        "reputation": "big-"
+      }
+    }
+  },
+  {
+    "id": "teacher_003",
+    "speaker": "Учитель приходской школы",
+    "portrait": "./img/portraits/teacher.svg",
+    "text": "Дети учатся в холодной комнате. Нужны дрова и новые книги, но приходская касса пуста.",
+    "left": {
+      "label": "Оплатить припасы",
+      "effects": {
+        "treasury": "big-",
+        "reputation": "big+"
+      }
+    },
+    "right": {
+      "label": "Попросить помощи у прихода",
+      "effects": {
+        "influence": "small+",
+        "time": "small-"
+      }
+    }
+  },
+  {
+    "id": "officer_004",
+    "speaker": "Отставной офицер",
+    "portrait": "./img/portraits/officer.svg",
+    "text": "Я служил государству двадцать лет. Теперь пенсия задерживается, а семья осталась без средств.",
+    "left": {
+      "label": "Выдать пособие",
+      "effects": {
+        "treasury": "small-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Написать влиятельному лицу",
+      "effects": {
+        "influence": "small-",
+        "time": "small-",
+        "reputation": "small+"
+      }
+    }
+  },
+  {
+    "id": "craftswoman_005",
+    "speaker": "Мастерица-вышивальщица",
+    "portrait": "./img/portraits/craftswoman.svg",
+    "text": "Нашу мастерскую хотят закрыть из-за старого долга. Дайте нам отсрочку — и мы закончим заказ для дворца.",
+    "left": {
+      "label": "Дать отсрочку",
+      "effects": {
+        "treasury": "small-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Поручиться перед кредитором",
+      "effects": {
+        "influence": "big-",
+        "treasury": "small+",
+        "time": "small-"
+      }
+    }
+  },
+  {
+    "id": "doctor_006",
+    "speaker": "Городской лекарь",
+    "portrait": "./img/portraits/doctor.svg",
+    "text": "В лечебнице не хватает чистого белья и инструментов. Я могу достать всё необходимое, если вы поддержите закупку.",
+    "left": {
+      "label": "Выделить средства",
+      "effects": {
+        "treasury": "big-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Поручить сбор пожертвований",
+      "effects": {
+        "time": "small-",
+        "influence": "small+",
+        "reputation": "small+"
+      }
+    }
+  },
+  {
+    "id": "noble_007",
+    "speaker": "Обедневший дворянин",
+    "portrait": "./img/portraits/noble.svg",
+    "text": "Моё семейное имение заложено. Один ваш разговор с управляющим может спасти дом, который служил городу поколениями.",
+    "left": {
+      "label": "Вмешаться лично",
+      "effects": {
+        "time": "big-",
+        "influence": "small-",
+        "reputation": "small+"
+      }
+    },
+    "right": {
+      "label": "Отказать без объяснений",
+      "effects": {
+        "reputation": "big-",
+        "time": "small+"
+      }
+    }
+  },
+  {
+    "id": "gardener_008",
+    "speaker": "Садовник городского сада",
+    "portrait": "./img/portraits/gardener.svg",
+    "text": "Старые деревья погибают, а ограда вот-вот рухнет. Горожане просят не закрывать сад.",
+    "left": {
+      "label": "Восстановить сад",
+      "effects": {
+        "treasury": "small-",
+        "reputation": "big+"
+      }
+    },
+    "right": {
+      "label": "Отложить работы",
+      "effects": {
+        "time": "small+",
+        "reputation": "small-"
+      }
+    }
+  },
+  {
+    "id": "manufactory_ask",
+    "_note": "ВРЕМЕННЫЙ текст. Начало цепочки «Мануфактура» (см. data/chains/manufactory.json).",
+    "speaker": "Купец-фабрикант",
+    "portrait": "./img/portraits/merchant.svg",
+    "text": "Ваша светлость, я хочу построить мануфактуру. Не хватает средств, чтобы начать. Прошу вашей поддержки.",
+    "once": true,
+    "left": {
+      "label": "Выделить средства",
+      "effects": {
+        "treasury": "big-"
+      },
+      "setFlags": [
+        "merchant_asked",
+        "helped_merchant"
+      ],
+      "relations": {
+        "merchant": 1
+      },
+      "schedule": [
+        {
+          "card": "manufactory_success",
+          "after": 3
+        }
+      ]
+    },
+    "right": {
+      "label": "Отказать",
+      "effects": {
+        "treasury": "small+"
+      },
+      "setFlags": [
+        "merchant_asked",
+        "refused_merchant"
+      ],
+      "relations": {
+        "merchant": -1
+      },
+      "schedule": [
+        {
+          "card": "manufactory_complaint",
+          "after": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "peasants_grain",
+    "_note": "ВРЕМЕННЫЙ текст. Отказы копятся в скрытой переменной peasant_grievance (см. data/chains/peasants.json).",
+    "speaker": "Староста деревни",
+    "portrait": "./img/portraits/gardener.svg",
+    "text": "Был неурожай, ваша светлость. Зерна до весны не хватит. Откройте княжеские амбары.",
+    "left": {
+      "label": "Открыть амбары",
+      "effects": {
+        "treasury": "small-",
+        "reputation": "small+"
+      },
+      "vars": {
+        "peasant_grievance": -1
+      }
+    },
+    "right": {
+      "label": "Отказать",
+      "effects": {
+        "treasury": "small+",
+        "reputation": "small-"
+      },
+      "vars": {
+        "peasant_grievance": 1
+      }
+    }
+  },
+  {
+    "id": "peasants_taxes",
+    "_note": "ВРЕМЕННЫЙ текст.",
+    "speaker": "Крестьяне из деревни",
+    "portrait": "./img/portraits/craftswoman.svg",
+    "text": "Подати стали неподъёмными. Просим вашу светлость снизить их хотя бы на этот год.",
+    "left": {
+      "label": "Снизить подати",
+      "effects": {
+        "treasury": "small-",
+        "influence": "small+"
+      },
+      "vars": {
+        "peasant_grievance": -1
+      }
+    },
+    "right": {
+      "label": "Оставить как есть",
+      "effects": {
+        "treasury": "small+"
+      },
+      "vars": {
+        "peasant_grievance": 1
+      }
+    }
+  },
+  {
+    "id": "ball_invitation",
+    "_note": "ВРЕМЕННЫЙ текст. Объявление мероприятия: согласие запускает бал через 2 карточки (data/events/ball.json).",
+    "speaker": "Церемониймейстер",
+    "portrait": "./img/portraits/noble.svg",
+    "once": true,
+    "conditions": {
+      "minTurn": 4
+    },
+    "text": "Ваша светлость, во дворце готовится большой бал. Приглашены представители знатных семейств, влиятельные чиновники и богатейшие купцы. Ваше присутствие весьма желательно.",
+    "left": {
+      "label": "Принять приглашение",
+      "effects": {
+        "time": "small-"
+      },
+      "setFlags": [
+        "ball_accepted"
+      ],
+      "schedule": [
+        {
+          "event": "ball",
+          "after": 2
+        }
+      ]
+    },
+    "right": {
+      "label": "Отказаться",
+      "effects": {
+        "influence": "small-"
+      },
+      "setFlags": [
+        "ball_declined"
+      ]
+    }
+  },
+  {
+    "id": "ball_afterglow",
+    "_note": "ВРЕМЕННЫЙ текст. Обычная карточка, которая появляется только после бала.",
+    "speaker": "Придворная дама",
+    "portrait": "./img/portraits/widow.svg",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "ball_attended"
+      ]
+    },
+    "text": "Весь город говорит о бале, ваша светлость. Одни восхищены, другие шепчутся о ваших разговорах с гостями. Как мне отвечать любопытным?",
+    "left": {
+      "label": "Рассказать о приёме",
+      "effects": {
+        "reputation": "small+",
+        "time": "small-"
+      }
+    },
+    "right": {
+      "label": "Промолчать",
+      "effects": {
+        "influence": "small+"
+      }
+    }
+  },
+  {
+    "id": "ball_snub",
+    "_note": "ВРЕМЕННЫЙ текст. Обычная карточка, которая появляется только если игрок отказался от бала.",
+    "speaker": "Обиженный дворянин",
+    "portrait": "./img/portraits/noble.svg",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "ball_declined"
+      ]
+    },
+    "text": "Ваше отсутствие на балу заметили все, ваша светлость. Многие сочли это пренебрежением к старым родам.",
+    "left": {
+      "label": "Извиниться перед гостями",
+      "effects": {
+        "reputation": "small+",
+        "time": "small-"
+      }
+    },
+    "right": {
+      "label": "Не придавать значения",
+      "effects": {
+        "reputation": "small-",
+        "time": "small+"
+      }
+    }
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "peasants_unrest",
+    "_note": "ВРЕМЕННЫЙ текст. Скрытое последствие: появляется само, когда peasant_grievance достигает 2 (trigger).",
+    "chain": "peasants",
+    "speaker": "Староста с делегацией",
+    "portrait": "./img/portraits/gardener.svg",
+    "text": "Люди ропщут, ваша светлость. Если так пойдёт и дальше, они придут к воротам сами.",
+    "once": true,
+    "trigger": {
+      "vars": {
+        "peasant_grievance": {
+          "min": 2
+        }
+      }
+    },
+    "left": {
+      "label": "Пообещать помощь",
+      "effects": {
+        "treasury": "small-",
+        "reputation": "small+"
+      },
+      "vars": {
+        "peasant_grievance": -2
+      }
+    },
+    "right": {
+      "label": "Не придавать значения",
+      "effects": {
+        "influence": "small+"
+      },
+      "vars": {
+        "peasant_grievance": 1
+      },
+      "schedule": [
+        {
+          "card": "peasants_riot",
+          "after": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "peasants_riot",
+    "_note": "ВРЕМЕННЫЙ текст. Если за это время недовольство упало ниже 3, событие само исчезнет.",
+    "chain": "peasants",
+    "speaker": "Возмущённая толпа",
+    "portrait": "./img/portraits/officer.svg",
+    "text": "У ворот собралась толпа. Люди требуют хлеба и справедливости, и расходиться не собираются.",
+    "once": true,
+    "conditions": {
+      "vars": {
+        "peasant_grievance": {
+          "min": 3
+        }
+      }
+    },
+    "left": {
+      "label": "Выйти к людям",
+      "effects": {
+        "reputation": "small+",
+        "time": "big-"
+      },
+      "vars": {
+        "peasant_grievance": -3
+      }
+    },
+    "right": {
+      "label": "Вызвать стражу",
+      "effects": {
+        "influence": "small+",
+        "reputation": "big-"
+      },
+      "setFlags": [
+        "peasants_suppressed"
+      ],
+      "vars": {
+        "peasant_grievance": -3
+      }
+    }
+  }
+]

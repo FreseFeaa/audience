@@ -1,0 +1,187 @@
+[
+  {
+    "id": "manufactory_success",
+    "_note": "ВРЕМЕННЫЙ текст. Ветка А: игрок помог купцу.",
+    "chain": "manufactory",
+    "speaker": "Купец-фабрикант",
+    "portrait": "./img/portraits/merchant.svg",
+    "text": "Ваша светлость, мануфактура заработала! Товар уже раскупают, а в цехах не хватает рук.",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "helped_merchant"
+      ]
+    },
+    "left": {
+      "label": "Порадоваться успеху",
+      "effects": {
+        "reputation": "small+"
+      },
+      "setFlags": [
+        "merchant_successful"
+      ],
+      "vars": {
+        "workers_unrest": 1
+      },
+      "relations": {
+        "merchant": 1
+      },
+      "schedule": [
+        {
+          "card": "manufactory_deal",
+          "after": 4
+        },
+        {
+          "card": "manufactory_unrest",
+          "after": 6
+        }
+      ]
+    },
+    "right": {
+      "label": "Потребовать больше налогов",
+      "effects": {
+        "treasury": "small+",
+        "reputation": "small-"
+      },
+      "vars": {
+        "workers_unrest": 2
+      },
+      "relations": {
+        "merchant": -1
+      },
+      "schedule": [
+        {
+          "card": "manufactory_unrest",
+          "after": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "manufactory_complaint",
+    "_note": "ВРЕМЕННЫЙ текст. Ветка Б: игрок отказал. Можно передумать — тогда цепочка вернётся в ветку А.",
+    "chain": "manufactory",
+    "speaker": "Купец-фабрикант",
+    "portrait": "./img/portraits/merchant.svg",
+    "text": "Ваша светлость, я нашёл покровителя в другом княжестве, и он готов помочь. Но я всё же пришёл сначала к вам.",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "refused_merchant"
+      ],
+      "notFlags": [
+        "helped_merchant"
+      ]
+    },
+    "left": {
+      "label": "Всё же помочь",
+      "effects": {
+        "treasury": "small-",
+        "influence": "small+"
+      },
+      "setFlags": [
+        "helped_merchant"
+      ],
+      "relations": {
+        "merchant": 1
+      },
+      "schedule": [
+        {
+          "card": "manufactory_success",
+          "after": 3
+        }
+      ]
+    },
+    "right": {
+      "label": "Пусть уезжает",
+      "effects": {
+        "influence": "small-",
+        "reputation": "small-"
+      },
+      "setFlags": [
+        "merchant_left"
+      ],
+      "relations": {
+        "merchant": -2
+      }
+    }
+  },
+  {
+    "id": "manufactory_deal",
+    "_note": "ВРЕМЕННЫЙ текст. Появится, только если мануфактура осталась успешной.",
+    "chain": "manufactory",
+    "speaker": "Купец-фабрикант",
+    "portrait": "./img/portraits/merchant.svg",
+    "text": "Ваша светлость, у меня выгодное предложение: поставки ткани ко двору. Вам — скидка, мне — гарантии.",
+    "once": true,
+    "conditions": {
+      "flags": [
+        "merchant_successful"
+      ]
+    },
+    "left": {
+      "label": "Заключить сделку",
+      "effects": {
+        "treasury": "big+",
+        "influence": "small-"
+      },
+      "relations": {
+        "merchant": 1
+      }
+    },
+    "right": {
+      "label": "Отказаться",
+      "effects": {
+        "reputation": "small+"
+      },
+      "relations": {
+        "merchant": -1
+      }
+    }
+  },
+  {
+    "id": "manufactory_unrest",
+    "_note": "ВРЕМЕННЫЙ текст. Недовольство рабочих: скрытая переменная workers_unrest накапливалась в ветке А.",
+    "chain": "manufactory",
+    "speaker": "Рабочие мануфактуры",
+    "portrait": "./img/portraits/craftswoman.svg",
+    "text": "Ваша светлость, работаем с рассвета до ночи, а платят гроши. Рассудите нас с хозяином.",
+    "once": true,
+    "conditions": {
+      "vars": {
+        "workers_unrest": {
+          "min": 1
+        }
+      }
+    },
+    "left": {
+      "label": "Встать на сторону рабочих",
+      "effects": {
+        "reputation": "big+",
+        "treasury": "small-"
+      },
+      "clearFlags": [
+        "merchant_successful"
+      ],
+      "vars": {
+        "workers_unrest": -2
+      },
+      "relations": {
+        "merchant": -1
+      }
+    },
+    "right": {
+      "label": "Поддержать купца",
+      "effects": {
+        "influence": "small+",
+        "reputation": "big-"
+      },
+      "vars": {
+        "workers_unrest": 1
+      },
+      "relations": {
+        "merchant": 1
+      }
+    }
+  }
+]

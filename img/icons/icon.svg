@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#171b1b"/>
+  <rect x="35" y="35" width="442" height="442" fill="none" stroke="#b99b60" stroke-width="7"/>
+  <rect x="52" y="52" width="408" height="408" fill="none" stroke="#b99b60" stroke-width="2"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="200" fill="#dfc68f">ИП</text>
+  <line x1="184" y1="350" x2="328" y2="350" stroke="#b99b60" stroke-width="3"/>
+</svg>
