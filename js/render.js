@@ -237,6 +237,9 @@ function gameMarkup(settings) {
         class="portrait"
         src="${escapeAttribute(card.portrait)}"
         alt="Портрет: ${escapeAttribute(card.speaker)}"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
         draggable="false"
       >
     `

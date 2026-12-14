@@ -51,7 +51,7 @@ const PORTRAITS = [
   "master_of_ceremonies", "merchant", "merchant_delegation", "messenger",
   "officer", "peasants", "teacher", "village_elder",
   "widow"
-].map(name => `./img/portraits/${name}.png`);
+].map(name => `./img/portraits/${name}.webp`);
 
 // Музыка необязательна: отсутствие MP3 не должно мешать установке кеша игры.
 const OPTIONAL_FILES = [

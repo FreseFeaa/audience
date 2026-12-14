@@ -27,7 +27,7 @@
       {
         "id": "ball_noble_support",
         "speaker": "Граф из старинного рода",
-        "portrait": "./img/portraits/count.png",
+        "portrait": "./img/portraits/count.webp",
         "text": "Ваша светлость, мой род готов поддержать вас в совете. Но взамен я прошу устроить моего племянника на должность при дворе.",
         "left": {
           "label": "Принять поддержку",
@@ -62,7 +62,7 @@
       {
         "id": "ball_merchant_privilege",
         "speaker": "Богатейший купец столицы",
-        "portrait": "./img/portraits/capital_merchant.png",
+        "portrait": "./img/portraits/capital_merchant.webp",
         "text": "Я готов щедро пожертвовать в казну, если мне позволят торговать при дворе без пошлин. Вы ведь понимаете, что хорошие связи — лучшее вложение.",
         "left": {
           "label": "Дать привилегии",
@@ -94,7 +94,7 @@
       {
         "id": "ball_official_feud",
         "speaker": "Придворный чиновник",
-        "portrait": "./img/portraits/court_official.png",
+        "portrait": "./img/portraits/court_official.webp",
         "text": "Два знатных семейства поссорились из-за земельной тяжбы, и слухи уже дошли до зала. Вам придётся выбрать: поддержать один род или попытаться их примирить.",
         "left": {
           "label": "Поддержать старший род",
@@ -123,7 +123,7 @@
       {
         "id": "ball_factory_thanks",
         "speaker": "Купец-фабрикант",
-        "portrait": "./img/portraits/factory_merchant.png",
+        "portrait": "./img/portraits/factory_merchant.webp",
         "conditions": {
           "relations": {
             "merchant": {
@@ -156,7 +156,7 @@
       {
         "id": "ball_dowager_inquiry",
         "speaker": "Герцогиня-вдова",
-        "portrait": "./img/portraits/duchess_widow.png",
+        "portrait": "./img/portraits/duchess_widow.webp",
         "text": "Ходят слухи, будто вы намерены ограничить права старых родов. Скажите прямо, ваша светлость: на чьей вы стороне — знати или новых людей?",
         "left": {
           "label": "На стороне старых родов",

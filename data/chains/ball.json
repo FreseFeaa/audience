@@ -4,7 +4,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Последствие бала: игрок принял поддержку графа.",
     "chain": "ball",
     "speaker": "Посыльный графа",
-    "portrait": "./img/portraits/messenger.png",
+    "portrait": "./img/portraits/messenger.webp",
     "once": true,
     "conditions": {
       "flags": [
@@ -41,7 +41,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Последствие бала: привилегии купцу.",
     "chain": "ball",
     "speaker": "Купеческая делегация",
-    "portrait": "./img/portraits/merchant_delegation.png",
+    "portrait": "./img/portraits/merchant_delegation.webp",
     "once": true,
     "conditions": {
       "flags": [
@@ -75,7 +75,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Последствие бала: игрок встал на сторону одного рода.",
     "chain": "ball",
     "speaker": "Представитель младшего рода",
-    "portrait": "./img/portraits/junior_nobleman.png",
+    "portrait": "./img/portraits/junior_nobleman.webp",
     "once": true,
     "conditions": {
       "flags": [

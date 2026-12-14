@@ -4,7 +4,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Ветка А: игрок помог купцу.",
     "chain": "manufactory",
     "speaker": "Купец-фабрикант",
-    "portrait": "./img/portraits/factory_merchant.png",
+    "portrait": "./img/portraits/factory_merchant.webp",
     "text": "Ваша светлость, мануфактура заработала! Товар уже раскупают, а в цехах не хватает рук.",
     "once": true,
     "conditions": {
@@ -62,7 +62,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Ветка Б: игрок отказал. Можно передумать — тогда цепочка вернётся в ветку А.",
     "chain": "manufactory",
     "speaker": "Купец-фабрикант",
-    "portrait": "./img/portraits/factory_merchant.png",
+    "portrait": "./img/portraits/factory_merchant.webp",
     "text": "Ваша светлость, я нашёл покровителя в другом княжестве, и он готов помочь. Но я всё же пришёл сначала к вам.",
     "once": true,
     "conditions": {
@@ -111,7 +111,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Появится, только если мануфактура осталась успешной.",
     "chain": "manufactory",
     "speaker": "Купец-фабрикант",
-    "portrait": "./img/portraits/factory_merchant.png",
+    "portrait": "./img/portraits/factory_merchant.webp",
     "text": "Ваша светлость, у меня выгодное предложение: поставки ткани ко двору. Вам — скидка, мне — гарантии.",
     "once": true,
     "conditions": {
@@ -144,7 +144,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Недовольство рабочих: скрытая переменная workers_unrest накапливалась в ветке А.",
     "chain": "manufactory",
     "speaker": "Рабочие мануфактуры",
-    "portrait": "./img/portraits/factory_workers.png",
+    "portrait": "./img/portraits/factory_workers.webp",
     "text": "Ваша светлость, работаем с рассвета до ночи, а платят гроши. Рассудите нас с хозяином.",
     "once": true,
     "conditions": {
