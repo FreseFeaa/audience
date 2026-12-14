@@ -2,7 +2,7 @@
   {
     "id": "widow_001",
     "speaker": "Вдова с больным сыном",
-    "portrait": "./img/portraits/widow.svg",
+    "portrait": "./img/portraits/widow.png",
     "text": "Ваша светлость, сын мой совсем ослеп. В больницу не берут — мест нет. Умоляю, помогите найти лекаря.",
     "left": {
       "label": "Дать денег на лечение",
@@ -23,7 +23,7 @@
   {
     "id": "merchant_002",
     "speaker": "Купец из предместья",
-    "portrait": "./img/portraits/merchant.svg",
+    "portrait": "./img/portraits/merchant.png",
     "text": "Мои товары задержали на заставе. Чиновник требует плату, которой нет в законе. Прошу вашего вмешательства.",
     "left": {
       "label": "Потребовать разбирательства",
@@ -44,7 +44,7 @@
   {
     "id": "teacher_003",
     "speaker": "Учитель приходской школы",
-    "portrait": "./img/portraits/teacher.svg",
+    "portrait": "./img/portraits/teacher.png",
     "text": "Дети учатся в холодной комнате. Нужны дрова и новые книги, но приходская касса пуста.",
     "left": {
       "label": "Оплатить припасы",
@@ -64,7 +64,7 @@
   {
     "id": "officer_004",
     "speaker": "Отставной офицер",
-    "portrait": "./img/portraits/officer.svg",
+    "portrait": "./img/portraits/officer.png",
     "text": "Я служил государству двадцать лет. Теперь пенсия задерживается, а семья осталась без средств.",
     "left": {
       "label": "Выдать пособие",
@@ -85,7 +85,7 @@
   {
     "id": "craftswoman_005",
     "speaker": "Мастерица-вышивальщица",
-    "portrait": "./img/portraits/craftswoman.svg",
+    "portrait": "./img/portraits/craftswoman.png",
     "text": "Нашу мастерскую хотят закрыть из-за старого долга. Дайте нам отсрочку — и мы закончим заказ для дворца.",
     "left": {
       "label": "Дать отсрочку",
@@ -106,7 +106,7 @@
   {
     "id": "doctor_006",
     "speaker": "Городской лекарь",
-    "portrait": "./img/portraits/doctor.svg",
+    "portrait": "./img/portraits/doctor.png",
     "text": "В лечебнице не хватает чистого белья и инструментов. Я могу достать всё необходимое, если вы поддержите закупку.",
     "left": {
       "label": "Выделить средства",
@@ -127,7 +127,7 @@
   {
     "id": "noble_007",
     "speaker": "Обедневший дворянин",
-    "portrait": "./img/portraits/noble.svg",
+    "portrait": "./img/portraits/impoverished_nobleman.png",
     "text": "Моё семейное имение заложено. Один ваш разговор с управляющим может спасти дом, который служил городу поколениями.",
     "left": {
       "label": "Вмешаться лично",
@@ -148,7 +148,7 @@
   {
     "id": "gardener_008",
     "speaker": "Садовник городского сада",
-    "portrait": "./img/portraits/gardener.svg",
+    "portrait": "./img/portraits/gardener.png",
     "text": "Старые деревья погибают, а ограда вот-вот рухнет. Горожане просят не закрывать сад.",
     "left": {
       "label": "Восстановить сад",
@@ -169,7 +169,7 @@
     "id": "manufactory_ask",
     "_note": "ВРЕМЕННЫЙ текст. Начало цепочки «Мануфактура» (см. data/chains/manufactory.json).",
     "speaker": "Купец-фабрикант",
-    "portrait": "./img/portraits/merchant.svg",
+    "portrait": "./img/portraits/factory_merchant.png",
     "text": "Ваша светлость, я хочу построить мануфактуру. Не хватает средств, чтобы начать. Прошу вашей поддержки.",
     "once": true,
     "left": {
@@ -215,7 +215,7 @@
     "id": "peasants_grain",
     "_note": "ВРЕМЕННЫЙ текст. Отказы копятся в скрытой переменной peasant_grievance (см. data/chains/peasants.json).",
     "speaker": "Староста деревни",
-    "portrait": "./img/portraits/gardener.svg",
+    "portrait": "./img/portraits/village_elder.png",
     "text": "Был неурожай, ваша светлость. Зерна до весны не хватит. Откройте княжеские амбары.",
     "left": {
       "label": "Открыть амбары",
@@ -242,7 +242,7 @@
     "id": "peasants_taxes",
     "_note": "ВРЕМЕННЫЙ текст.",
     "speaker": "Крестьяне из деревни",
-    "portrait": "./img/portraits/craftswoman.svg",
+    "portrait": "./img/portraits/peasants.png",
     "text": "Подати стали неподъёмными. Просим вашу светлость снизить их хотя бы на этот год.",
     "left": {
       "label": "Снизить подати",
@@ -268,7 +268,7 @@
     "id": "ball_invitation",
     "_note": "ВРЕМЕННЫЙ текст. Объявление мероприятия: согласие запускает бал через 2 карточки (data/events/ball.json).",
     "speaker": "Церемониймейстер",
-    "portrait": "./img/portraits/noble.svg",
+    "portrait": "./img/portraits/master_of_ceremonies.png",
     "once": true,
     "conditions": {
       "minTurn": 4
@@ -303,7 +303,7 @@
     "id": "ball_afterglow",
     "_note": "ВРЕМЕННЫЙ текст. Обычная карточка, которая появляется только после бала.",
     "speaker": "Придворная дама",
-    "portrait": "./img/portraits/widow.svg",
+    "portrait": "./img/portraits/court_lady.png",
     "once": true,
     "conditions": {
       "flags": [
@@ -329,7 +329,7 @@
     "id": "ball_snub",
     "_note": "ВРЕМЕННЫЙ текст. Обычная карточка, которая появляется только если игрок отказался от бала.",
     "speaker": "Обиженный дворянин",
-    "portrait": "./img/portraits/noble.svg",
+    "portrait": "./img/portraits/junior_nobleman.png",
     "once": true,
     "conditions": {
       "flags": [

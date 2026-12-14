@@ -4,7 +4,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Скрытое последствие: появляется само, когда peasant_grievance достигает 2 (trigger).",
     "chain": "peasants",
     "speaker": "Староста с делегацией",
-    "portrait": "./img/portraits/gardener.svg",
+    "portrait": "./img/portraits/village_elder.png",
     "text": "Люди ропщут, ваша светлость. Если так пойдёт и дальше, они придут к воротам сами.",
     "once": true,
     "trigger": {
@@ -45,7 +45,7 @@
     "_note": "ВРЕМЕННЫЙ текст. Если за это время недовольство упало ниже 3, событие само исчезнет.",
     "chain": "peasants",
     "speaker": "Возмущённая толпа",
-    "portrait": "./img/portraits/officer.svg",
+    "portrait": "./img/portraits/peasants.png",
     "text": "У ворот собралась толпа. Люди требуют хлеба и справедливости, и расходиться не собираются.",
     "once": true,
     "conditions": {

@@ -45,9 +45,13 @@ const CORE_FILES = [
 ];
 
 const PORTRAITS = [
-  "craftswoman", "doctor", "gardener", "merchant",
-  "noble", "officer", "teacher", "widow"
-].map(name => `./img/portraits/${name}.svg`);
+  "capital_merchant", "count", "court_lady", "court_official",
+  "craftswoman", "doctor", "duchess_widow", "factory_merchant",
+  "factory_workers", "gardener", "impoverished_nobleman", "junior_nobleman",
+  "master_of_ceremonies", "merchant", "merchant_delegation", "messenger",
+  "officer", "peasants", "teacher", "village_elder",
+  "widow"
+].map(name => `./img/portraits/${name}.png`);
 
 // Музыка необязательна: отсутствие MP3 не должно мешать установке кеша игры.
 const OPTIONAL_FILES = [

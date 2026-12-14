@@ -735,8 +735,8 @@ h2,
    ========================================== */
 
 .portrait-wrap {
-  width: 108px;
-  height: 108px;
+  width: 136px;
+  height: 136px;
 
   border-radius: 50%;
 
@@ -1190,8 +1190,8 @@ h2,
   }
 
   .portrait-wrap {
-    width: 92px;
-    height: 92px;
+    width: 116px;
+    height: 116px;
   }
 
   .speaker {
@@ -1259,8 +1259,8 @@ h2,
   }
 
   .portrait-wrap {
-    width: 72px;
-    height: 72px;
+    width: 108px;
+    height: 108px;
     margin-bottom: 8px;
     padding: 4px;
   }
@@ -1317,8 +1317,8 @@ h2,
   }
 
   .portrait-wrap {
-    width: 58px;
-    height: 58px;
+    width: 88px;
+    height: 88px;
     margin-bottom: 6px;
   }
 
