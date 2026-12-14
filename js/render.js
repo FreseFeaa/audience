@@ -137,9 +137,34 @@ function versionMarkup() {
   return `<div class="app-version">PASKEVICH GAME · v${escapeHtml(APP_VERSION)}</div>`;
 }
 
-function titleMarkup() {
+function settingsMarkup(settings = {}) {
+  const volume = Math.round((settings.volume ?? 0.7) * 100);
+  const open = Boolean(settings.open);
+  return `
+    <div class="audio-controls">
+      <button
+        class="audio-settings-button"
+        type="button"
+        data-audio-settings
+        aria-label="Настройки музыки"
+        aria-expanded="${open}"
+        aria-controls="audio-settings-panel"
+      >&#9881;</button>
+      ${open ? `
+        <section class="audio-settings-panel" id="audio-settings-panel" aria-label="Настройки">
+          <label for="music-volume">Громкость музыки</label>
+          <div class="audio-volume-row">
+            <input id="music-volume" type="range" min="0" max="100" step="1" value="${volume}" data-music-volume>
+            <output for="music-volume" data-volume-value>${volume}%</output>
+          </div>
+        </section>` : ""}
+    </div>`;
+}
+
+function titleMarkup(settings) {
   return `
     <section class="screen title-screen">
+      ${settingsMarkup(settings)}
 
       <div class="eyebrow">
         История одной аудиенции
@@ -172,7 +197,7 @@ function titleMarkup() {
     </section>`;
 }
 
-function gameMarkup() {
+function gameMarkup(settings) {
   const card = gameState.currentCard;
 
   const resources = Object.keys(STAT_META)
@@ -241,6 +266,7 @@ function gameMarkup() {
 
   return `
     <section class="screen game-screen">
+      ${settingsMarkup(settings)}
 
       <header class="game-top">
 
@@ -334,7 +360,7 @@ function escapeAttribute(value) {
   return escapeHtml(value);
 }
 
-export function render(root) {
+export function render(root, settings = {}) {
   root.classList.remove(
     "preview-left",
     "preview-right",
@@ -343,9 +369,9 @@ export function render(root) {
   );
 
   if (gameState.screen === "title") {
-    root.innerHTML = titleMarkup();
+    root.innerHTML = titleMarkup(settings);
   } else {
-    root.innerHTML = gameMarkup();
+    root.innerHTML = gameMarkup(settings);
   }
 }
 

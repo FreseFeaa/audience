@@ -1361,3 +1361,95 @@ h2,
   }
 
 }
+
+/* Компактные настройки фоновой музыки. */
+.audio-controls {
+  position: fixed;
+  z-index: 20;
+  top: calc(12px + var(--safe-top));
+  right: calc(12px + var(--safe-right));
+  text-align: left;
+}
+
+.audio-settings-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(185, 155, 96, .7);
+  border-radius: 50%;
+  color: var(--gold-light);
+  background: rgba(23, 27, 27, .94);
+  font-size: 1.35rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.audio-settings-button:hover,
+.audio-settings-button[aria-expanded="true"] {
+  background: #302a20;
+  border-color: var(--gold-light);
+}
+
+.audio-settings-panel {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: min(250px, calc(100vw - 32px));
+  padding: 14px 15px;
+  border: 1px solid rgba(185, 155, 96, .75);
+  border-radius: 8px;
+  color: var(--paper);
+  background: rgba(32, 40, 39, .98);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+.audio-settings-panel label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-light);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+}
+
+.audio-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-volume-row input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.audio-volume-row output {
+  min-width: 38px;
+  color: var(--paper);
+  font-size: .78rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .audio-controls {
+    top: calc(8px + var(--safe-top));
+    right: calc(8px + var(--safe-right));
+  }
+
+  .audio-settings-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .audio-settings-panel {
+    top: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-top { padding-right: 48px; }
+}

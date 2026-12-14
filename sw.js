@@ -22,6 +22,7 @@ const CORE_FILES = [
   "./style.css",
   "./manifest.webmanifest",
   "./js/main.js",
+  "./js/audio.js",
   "./js/state.js",
   "./js/world.js",
   "./js/data.js",
@@ -48,6 +49,13 @@ const PORTRAITS = [
   "noble", "officer", "teacher", "widow"
 ].map(name => `./img/portraits/${name}.svg`);
 
+// Музыка необязательна: отсутствие MP3 не должно мешать установке кеша игры.
+const OPTIONAL_FILES = [
+  "./audio/music/medieval-kings-feast.mp3",
+  "./audio/music/medieval-rejoicing.mp3",
+  "./audio/music/medieval-theme-maarten-schellekens.mp3"
+];
+
 const url = path => new URL(path, self.registration.scope).href;
 
 async function readVersion() {
@@ -68,7 +76,7 @@ async function precacheUrls() {
     const data = [index.deck, index.intro, ...(index.chains ?? []), ...(index.events ?? [])];
     for (const path of data) if (typeof path === "string") list.push(path);
   } catch (_) {}
-  return [...new Set(list)];
+  return [...new Set([...list, ...OPTIONAL_FILES])];
 }
 
 // Скачивает всё заново и сохраняет в кеш этой версии. Кеш появляется только
@@ -77,14 +85,23 @@ async function buildCache(name) {
   const urls = await precacheUrls();
   const responses = await Promise.all(
     urls.map(async path => {
-      const response = await fetch(url(path), { cache: "reload" });
-      if (!response.ok) throw new Error(`${path}: ${response.status}`);
-      return [path, response];
+      try {
+        const response = await fetch(url(path), { cache: "reload" });
+        if (!response.ok) throw new Error(`${path}: ${response.status}`);
+        return [path, response];
+      } catch (error) {
+        if (OPTIONAL_FILES.includes(path)) return null;
+        throw error;
+      }
     })
   );
 
   const cache = await caches.open(name);
-  await Promise.all(responses.map(([path, response]) => cache.put(url(path), response)));
+  await Promise.all(
+    responses
+      .filter(Boolean)
+      .map(([path, response]) => cache.put(url(path), response))
+  );
 }
 
 async function removeOldCaches(keepName) {

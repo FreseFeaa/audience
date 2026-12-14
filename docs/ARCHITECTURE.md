@@ -12,6 +12,7 @@ flowchart TD
   MAIN --> DATA[js/data.js]
   MAIN --> LOGIC[js/logic.js]
   MAIN --> VIEW[js/render.js]
+  MAIN --> AUDIO[js/audio.js]
   LOGIC --> STATE[js/state.js]
   STATE --> WORLD[js/world.js]
   LOGIC --> DIR[js/director.js]
@@ -40,6 +41,7 @@ flowchart TD
 |---|---|---|
 | `index.html` | HTML-точка входа, `#app`, viewport/safe-area метаданные, manifest, favicon, CSS и два module script. | Имена `#app`, относительные пути и порядок/наличие подключений нужны `main.js` и PWA. |
 | `style.css` | Вся визуальная система: экраны, карточка, ресурсы, состояния перетаскивания, анимации, адаптивность, safe-area, `dvh`, мобильные правила. | Селекторы `.screen`, `.game-screen`, `.petition-card`, `.resources`, `.choices`, `.preview-*`, `.dragging`, `.card-*`, CSS-переменные движения и resource clip связаны с `render.js`/`main.js`. Изменения могут затронуть мобильную геометрию. |
+| `js/audio.js` | Единственный экземпляр фоновой аудиосистемы: список треков, случайная очередь без повторов в цикле, пауза между треками, обработка недоступных файлов и сохранение громкости (`paskevich-audio-settings-v1`). | Инициализируется из `main.js`; не зависит от `render()` и не меняет `gameState`. Использует относительные пути `./audio/music/*.mp3` и одноразовый экземпляр `Audio`. Не создавать повторные экземпляры при отрисовке. |
 | `js/main.js` | Центральный контроллер браузера: делегирование кликов, pointer events, keyboard, preview, таймеры анимации, boot. | Импортирует состояние, загрузчик, логику и render. Пороги `SWIPE_DISTANCE=112`, `SWIPE_RATIO=0.28`, `EXIT_DURATION=420`; `pointer` и `isAnimating` защищают от повторного ввода. |
 | `js/state.js` | Экспортирует `gameState`, `STAT_MAX=10`, `START_VALUE=5`, `STAT_META`. Держит каталоги данных, текущую карточку, фазу, шкалы и состояние анимации. | Глобальная точка состояния для `main`, `logic`, `director`, `render`. Не переименовывать поля без синхронного изменения всех потребителей. |
 | `js/world.js` | `createWorld()` возвращает скрытое состояние: `turn`, `flags`, `vars`, `relations`, `pending`, `nextSeq`, `seen`, `specialStreak`, `activeEvent`, `eventsDone`. | Структура читается/меняется `logic`, `consequences`, `director`, `conditions`. В `pending` хранятся ID и номера ходов, не объектные ссылки. |
@@ -51,7 +53,7 @@ flowchart TD
 | `js/render.js` | Чистая генерация HTML-разметки экранов и `render(root)`; прямые визуальные обновления drag; экранирование текста. | Ожидает точные поля `gameState`/карточек. Использует `STAT_META`, `ICONS`, `getEffectPresentation`; DOM-разметка связана с делегированными селекторами в `main.js` и CSS. |
 | `js/effects.js` | `getEffectPresentation(change)` превращает дельту ресурса в направление, символ и интенсивность. | Визуальный помощник `render.js`, не меняет игровые данные. |
 | `js/storage.js` | `getBest()`/`setBest()` читают и пишут `localStorage` под `paskevich-best-v1`; ошибки хранилища проглатываются. | Только рекорд; не сохраняет состояние партии. Не менять ключ без миграции/осознанного сброса. |
-| `js/version.js` | Единственный источник `APP_VERSION="0.7.0"`. | `render.js` показывает версию; `sw.js` извлекает её регулярным выражением. Сохранять формат объявления `APP_VERSION = "..."`. |
+| `js/version.js` | Единственный источник `APP_VERSION="0.7.1"`. | `render.js` показывает версию; `sw.js` извлекает её регулярным выражением. Сохранять формат объявления `APP_VERSION = "..."`. |
 | `js/pwa.js` | На `load` регистрирует `./sw.js` со scope `./`, если Service Worker поддерживается. | Не связан с игровыми правилами. Не превращать путь в абсолютный. |
 | `sw.js` | Precache, версионирование кеша, удаление старых кешей, network-first и offline fallback. | Список `CORE_FILES`, `PORTRAITS`, парсинг `data/index.json` и версия должны соответствовать реальным путям/файлам. |
 | `manifest.webmanifest` | Имя, описание, язык, стартовый URL/scope, portrait/standalone и иконки. | Все `src`, `start_url`, `scope` относительные; соответствуют `index.html` и `img/icons`. |
@@ -80,4 +82,4 @@ flowchart TD
 - **Хранение рекорда:** `storage.js`.
 - **Установка/офлайн:** `index.html`, `manifest.webmanifest`, `pwa.js`, `sw.js`, иконки.
 
-Центральные файлы с широким радиусом влияния: `state.js`, `data.js`, `logic.js`, `director.js`, `main.js`. Для визуальных задач центральны `render.js` и `style.css`; для изменений контента — `data.js` и соответствующие JSON.
+Центральные файлы с широким радиусом влияния: `state.js`, `data.js`, `logic.js`, `director.js`, `main.js`. Для визуальных задач центральны `render.js` и `style.css`; для музыки — `audio.js` и настройки в `main.js`/`render.js`; для изменений контента — `data.js` и соответствующие JSON.

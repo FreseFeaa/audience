@@ -1,4 +1,9 @@
 import { gameState } from "./state.js";
+import {
+  initializeAudio,
+  getMusicVolume,
+  setMusicVolume
+} from "./audio.js";
 
 import { loadGameData } from "./data.js";
 
@@ -25,9 +30,13 @@ const SWIPE_RATIO = 0.28;
 let choiceTimer = null;
 let entryTimer = null;
 let pointer = null;
+let audioSettingsOpen = false;
 
 function draw() {
-  render(root);
+  render(root, {
+    volume: getMusicVolume(),
+    open: audioSettingsOpen
+  });
 }
 
 function clearTimers() {
@@ -117,6 +126,22 @@ function handleAction(action) {
 
 root.addEventListener("click", event => {
 
+  const settingsButton = event.target.closest?.("[data-audio-settings]");
+  if (settingsButton) {
+    audioSettingsOpen = !audioSettingsOpen;
+    draw();
+    return;
+  }
+
+  if (
+    audioSettingsOpen &&
+    !event.target.closest?.(".audio-controls")
+  ) {
+    audioSettingsOpen = false;
+    draw();
+    return;
+  }
+
   const button = event.target.closest?.("[data-action]");
 
   if (
@@ -127,6 +152,15 @@ root.addEventListener("click", event => {
     handleAction(button.dataset.action);
   }
 
+});
+
+root.addEventListener("input", event => {
+  const slider = event.target.closest?.("[data-music-volume]");
+  if (!slider) return;
+
+  const value = setMusicVolume(Number(slider.value) / 100);
+  const output = root.querySelector("[data-volume-value]");
+  if (output) output.value = `${Math.round(value * 100)}%`;
 });
 
 // Предпросмотр изменений ресурсов при наведении.
@@ -386,7 +420,14 @@ root.addEventListener("lostpointercapture", event => {
 
 document.addEventListener("keydown", event => {
 
+  if (event.key === "Escape" && audioSettingsOpen) {
+    audioSettingsOpen = false;
+    draw();
+    return;
+  }
+
   if (
+    event.target.matches?.("input, textarea, select") ||
     gameState.screen !== "game" ||
     gameState.isAnimating ||
     event.repeat
@@ -415,6 +456,8 @@ document.addEventListener("keydown", event => {
 // ============================================
 
 async function boot() {
+
+  initializeAudio();
 
   try {
 
