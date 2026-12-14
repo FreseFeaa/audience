@@ -162,7 +162,30 @@ self.addEventListener("fetch", event => {
 });
 
 async function handle(request, event) {
-  // Сначала сеть (с проверкой свежести): онлайн игрок всегда получает актуальные файлы.
+  const target = new URL(request.url);
+  const isPortrait = target.pathname.includes("/img/portraits/") && /\.webp$/i.test(target.pathname);
+
+  // Портреты уже входят в обязательный precache. Для них используем Cache First:
+  // при повторном показе карточки не ждём сетевой ответ, а сразу отдаём локальную копию.
+  // Если портрета ещё нет в кеше (например, первая загрузка или новый файл), скачиваем его
+  // и сохраняем в кеш текущей версии.
+  if (isPortrait) {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+
+    const response = await fetch(request);
+    if (response.ok) {
+      const names = await caches.keys();
+      const activeCacheName = names.find(name => name.startsWith(CACHE_PREFIX));
+      if (activeCacheName) {
+        await (await caches.open(activeCacheName)).put(request, response.clone());
+      }
+    }
+    return response;
+  }
+
+  // Для остальных ресурсов сохраняем прежнюю стратегию Network First:
+  // онлайн игрок получает актуальные файлы, офлайн — кешированную копию.
   try {
     const fresh = await fetch(request, { cache: "no-cache" });
 
@@ -176,7 +199,6 @@ async function handle(request, event) {
     }
     return fresh;
   } catch (_) {
-    // Нет сети — берём из кеша.
     const cached = await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
 
